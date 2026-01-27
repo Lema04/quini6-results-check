@@ -9,8 +9,10 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
+    allow_origins=["*"],
     allow_credentials=True,
-    allow_origins=["*"]
+    allow_methods=["*"],
+    allow_headers=["*"]
 )
 
 class JugadaRequest(BaseModel):
@@ -26,7 +28,6 @@ def get_sorteos():
 
 @app.post("/comparar")
 def comparar_jugada_endpoint(jugada: JugadaRequest):
-    print(jugada.jugada)
     resultados = comparar_jugada(jugada.jugada)
     return JSONResponse(content=resultados, status_code=200)
 
