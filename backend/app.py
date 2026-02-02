@@ -9,7 +9,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://quini6-results-check-g1xop536p-leos-projects-67f78006.vercel.app/", "https://quini6-results-check-leos-projects-67f78006.vercel.app/"],
+    allow_origins=["https://quini6-results-check-g1xop536p-leos-projects-67f78006.vercel.app/", "https://quini6-results-check-leos-projects-67f78006.vercel.app/", "https://quini6-results-check.vercel.app/"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
