@@ -1,39 +1,27 @@
-const obtenerResultados = async () => {
-    const resultados = await fetch("http://localhost:8000/sorteos");
-    return resultados.json();
-}
-
 window.addEventListener("load", async () => {
+    const list = document.getElementById("resultados-list");
+    const loader = document.getElementById("loading");
+
     try {
-        const resultados = await obtenerResultados();
+        const response = await fetch("http://localhost:8000/sorteos");
+        const data = await response.json();
         
-        const resultadosDiv = document.getElementById("resultados");
-
-        const resTitle = document.getElementById("resultados-title");
-        resTitle.textContent = "Resultados del último sorteo";
-
-        for (sorteo of resultados) {
-            const sorteoDiv = document.createElement("div");
-            sorteoDiv.className = "sorteo";
-            sorteoDiv.innerHTML = `<h3>${sorteo.titulo}</h3>`;
-            const nrosDiv = document.createElement("div");
-            nrosDiv.className = "numeros";
-            for (nro of sorteo.numeros) {
-                const nroDiv = document.createElement("div");
-                nroDiv.className = "nro";
-                nroDiv.textContent = nro;
-                nrosDiv.appendChild(nroDiv);
-            }
-            sorteoDiv.appendChild(nrosDiv);
-            resultadosDiv.appendChild(sorteoDiv);
-        }
+        loader.classList.add("hidden");
+        
+        data.forEach(sorteo => {
+            const card = document.createElement("div");
+            card.className = "sorteo-card";
+            card.innerHTML = `
+                <h3>${sorteo.titulo}</h3>
+                <div class="row">
+                    ${sorteo.numeros.map(n => `<div class="bolilla">${n}</div>`).join('')}
+                </div>
+            `;
+            list.appendChild(card);
+        });
     } catch (error) {
-        console.error("Error al obtener los resultados: ", error);
+        loader.innerHTML = "<p>Error al obtener resultados.</p>";
     }
 });
 
-addEventListener("click", e => {
-    if (e.target.tagName === "BUTTON" && e.target.id === "volver") {
-        window.location.href = "../main/main.html";
-    }
-});
+document.getElementById("volver").onclick = () => window.location.href = "../main/main.html";

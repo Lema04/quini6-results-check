@@ -1,29 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resultados QUINI</title>
-    <script src="comparar.js"></script>
+    <title>Comparar Jugada</title>
     <link rel="stylesheet" href="comparar.css">
 </head>
 <body>
-    <div class="container">
-        <div class="menu">
-            <h2>Carga los números de tu jugada a continuación</h2>
+    <div class="app-container">
+        <div class="header-nav">
+            <button id="volver" class="btn-back">← Volver</button>
+            <h2>Tu Jugada</h2>
+        </div>
+
+        <div class="card">
             <form id="compararForm">
-                <input type="number" name="" id="nro1" min="0" max="45" required>
-                <input type="number" name="" id="nro2" min="0" max="45" required>
-                <input type="number" name="" id="nro3" min="0" max="45" required>
-                <input type="number" name="" id="nro4" min="0" max="45" required>
-                <input type="number" name="" id="nro5" min="0" max="45" required>
-                <input type="number" name="" id="nro6" min="0" max="45" required>
-                <button type="submit" id="comparar">Comparar Jugada</button>
+                <div class="inputs-grid">
+                    <input type="number" id="nro1" class="nro-input" min="0" max="45" required placeholder="00">
+                    <input type="number" id="nro2" class="nro-input" min="0" max="45" required placeholder="00">
+                    <input type="number" id="nro3" class="nro-input" min="0" max="45" required placeholder="00">
+                    <input type="number" id="nro4" class="nro-input" min="0" max="45" required placeholder="00">
+                    <input type="number" id="nro5" class="nro-input" min="0" max="45" required placeholder="00">
+                    <input type="number" id="nro6" class="nro-input" min="0" max="45" required placeholder="00">
+                </div>
+                <button type="submit" id="btn-submit">Comparar Jugada</button>
             </form>
-            <button type="button" id="volver">Volver</button>
         </div>
-        <div id="resultados">
+
+        <div id="loading" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Obteniendo sorteo oficial...</p>
         </div>
+        
+        <div id="resultados-container"></div>
     </div>
+    <script src="comparar.js"></script>
 </body>
 </html>

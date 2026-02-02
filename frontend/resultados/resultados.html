@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resultados QUINI</title>
-    <script src="resultados.js"></script>
+    <title>Resultados Oficiales</title>
     <link rel="stylesheet" href="resultados.css">
 </head>
 <body>
-    <div class="container">
-        <div id="resultados">
-            <h2 id="resultados-title">
-                Cargando resultados...
-            </h2>
+    <div class="app-container">
+        <div class="header-nav">
+            <button id="volver" class="btn-back">← Volver</button>
+            <h2>Resultados</h2>
         </div>
-        <button type="button" id="volver">Volver</button>
+        <div id="loading" class="loader">
+            <div class="spinner"></div>
+            <p>Cargando datos oficiales...</p>
+        </div>
+        <div id="resultados-list"></div>
     </div>
+    <script src="resultados.js"></script>
 </body>
 </html>

@@ -1,64 +1,60 @@
-addEventListener("click", e => {
-    if (e.target.tagName === "BUTTON" && e.target.id === "volver") {
-        window.location.href = "../main/main.html";
-    }
+const inputs = document.querySelectorAll('.nro-input');
+
+// 1. Autofocus: Salto automático al escribir 2 dígitos
+inputs.forEach((input, index) => {
+    input.addEventListener('input', (e) => {
+        if (e.target.value.length >= 2 && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+        }
+    });
 });
 
-addEventListener("submit", async e => {
+document.getElementById("compararForm").addEventListener("submit", async e => {
     e.preventDefault();
-    if (e.target.id === "compararForm") {
-        const nro1 = document.getElementById("nro1").value;
-        const nro2 = document.getElementById("nro2").value;
-        const nro3 = document.getElementById("nro3").value;
-        const nro4 = document.getElementById("nro4").value;
-        const nro5 = document.getElementById("nro5").value;
-        const nro6 = document.getElementById("nro6").value;
+    
+    // Obtener y formatear jugada
+    const jugada = Array.from(inputs).map(i => i.value.padStart(2, '0'));
+    
+    // 2. Validación de duplicados
+    if (new Set(jugada).size !== 6) {
+        alert("⚠️ No puedes repetir números en tu jugada.");
+        return;
+    }
 
-        const jugada = [nro1, nro2, nro3, nro4, nro5, nro6];
+    const loader = document.getElementById("loading");
+    const container = document.getElementById("resultados-container");
+    
+    // 3. Estado de carga
+    loader.classList.remove("hidden");
+    container.innerHTML = "";
 
-        for (let i = 0; i < jugada.length; i++) {
-            if (jugada[i].length === 1) {
-                jugada[i] = '0' + jugada[i];
-            }
-        }
-
-        console.log(jugada);
-        try {
-            const response = await fetch("http://localhost:8000/comparar",  {
+    try {
+        const res = await fetch("http://localhost:8000/comparar", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ jugada })
         });
         
-        const resultados = await response.json();
-        
-        const resultadosDiv = document.getElementById("resultados");
-        resultadosDiv.innerHTML = `<h2>Resultados del último sorteo</h2>`;
-        for (sorteo of resultados) {
-            const sorteoDiv = document.createElement("div");
-            sorteoDiv.className = "sorteo";
-            sorteoDiv.innerHTML = `<h3>${sorteo.titulo}</h3>`
-            const nrosDiv = document.createElement("div");
-            nrosDiv.className = "numeros";
-            for (nro of sorteo.numeros_sorteados) {
-                const nroDiv = document.createElement("div");
-                
-                if (sorteo.aciertos.includes(nro)) {
-                    nroDiv.className = "acierto";
-                } else {
-                    nroDiv.className = "nro";
-                }
-                nroDiv.textContent = nro;
-                nrosDiv.appendChild(nroDiv);
-            }
-            sorteoDiv.appendChild(nrosDiv);
-            resultadosDiv.appendChild(sorteoDiv);
-        }
-        } catch (error) {
-            console.error("Error al conectar con el servidor: ", error);
-            return;
-        }
+        const data = await res.json();
+        loader.classList.add("hidden");
+
+        data.forEach(sorteo => {
+            const div = document.createElement("div");
+            div.className = "sorteo-item";
+            div.innerHTML = `
+                <h3>${sorteo.titulo}</h3>
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">${sorteo.cantidad_aciertos} aciertos</p>
+                <div class="numeros-row">
+                    ${sorteo.numeros_sorteados.map(n => `
+                        <div class="bolilla ${sorteo.aciertos.includes(n) ? 'es-acierto' : ''}">${n}</div>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    } catch (err) {
+        loader.innerHTML = "<p style='color:red'>Error de conexión con el backend.</p>";
     }
 });
+
+document.getElementById("volver").onclick = () => window.location.href = "../main/main.html";
