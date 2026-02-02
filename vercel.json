@@ -1,19 +1,8 @@
 {
-  "version": 2,
-  "name": "quini6-frontend",
   "cleanUrls": true,
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/frontend/main/main.html"
-    },
-    {
-      "source": "/comparar",
-      "destination": "/frontend/comparar/comparar.html"
-    },
-    {
-      "source": "/resultados",
-      "destination": "/frontend/resultados/resultados.html"
-    }
+    { "source": "/", "destination": "/main/main.html" },
+    { "source": "/comparar", "destination": "/comparar/comparar.html" },
+    { "source": "/resultados", "destination": "/resultados/resultados.html" }
   ]
 }
