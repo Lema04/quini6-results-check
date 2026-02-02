@@ -29,7 +29,7 @@ document.getElementById("compararForm").addEventListener("submit", async e => {
     container.innerHTML = "";
 
     try {
-        const res = await fetch("http://localhost:8000/comparar", {
+        const res = await fetch("https://quini6-results-check.onrender.com/comparar", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ jugada })
