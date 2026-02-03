@@ -31,3 +31,9 @@ def get_sorteos():
 def comparar_jugada_endpoint(jugada: JugadaRequest):
     resultados = comparar_jugada(jugada.jugada)
     return JSONResponse(content=resultados, status_code=200)
+
+import os
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)

@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/main/main.html"
+      "destination": "/index.html"
     },
     {
       "source": "/comparar",

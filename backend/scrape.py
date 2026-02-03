@@ -3,7 +3,15 @@ import bs4
 
 def scrape_web():
     resultados = []
-    response = requests.get("https://apps.loteriasantafe.gov.ar/Extractos/paginas/mostrarQuini6.xhtml?display=0")
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+    }
+    try:
+        response = requests.get("https://apps.loteriasantafe.gov.ar/Extractos/paginas/mostrarQuini6.xhtml?display=0", headers=headers, timeout=15)
+        response.raise_for_status()
+    except requests.RequestException as e:
+        print(f"Error fetching the webpage: {e}")
+        return []
     soup = bs4.BeautifulSoup(response.text, 'html.parser')
     sorteos = soup.find_all("div", class_="contenedorquini1")
     for sorteo in sorteos:
