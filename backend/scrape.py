@@ -3,7 +3,7 @@ import bs4
 
 def scrape_web():
     resultados = []
-    response = requests.get("https://apps.loteriasantafe.gov.ar:8443/Extractos/paginas/mostrarQuini6.xhtml?display=0")
+    response = requests.get("https://apps.loteriasantafe.gov.ar/Extractos/paginas/mostrarQuini6.xhtml?display=0")
     soup = bs4.BeautifulSoup(response.text, 'html.parser')
     sorteos = soup.find_all("div", class_="contenedorquini1")
     for sorteo in sorteos:
