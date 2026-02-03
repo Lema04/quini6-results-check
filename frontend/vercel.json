@@ -1,8 +1,17 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/main/main.html" },
-    { "source": "/comparar", "destination": "/comparar/comparar.html" },
-    { "source": "/resultados", "destination": "/resultados/resultados.html" }
+    {
+      "source": "/",
+      "destination": "/main/main.html"
+    },
+    {
+      "source": "/comparar",
+      "destination": "/comparar/comparar.html"
+    },
+    {
+      "source": "/resultados",
+      "destination": "/resultados/resultados.html"
+    }
   ]
 }

@@ -24,4 +24,5 @@ window.addEventListener("load", async () => {
     }
 });
 
-document.getElementById("volver").onclick = () => window.location.href = "../main/main.html";
+// El botón volver
+document.getElementById("volver").onclick = () => window.location.href = "/";

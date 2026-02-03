@@ -57,4 +57,5 @@ document.getElementById("compararForm").addEventListener("submit", async e => {
     }
 });
 
-document.getElementById("volver").onclick = () => window.location.href = "../main/main.html";
+// El botón volver
+document.getElementById("volver").onclick = () => window.location.href = "/";
