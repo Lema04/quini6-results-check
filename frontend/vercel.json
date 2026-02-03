@@ -7,11 +7,11 @@
     },
     {
       "source": "/comparar",
-      "destination": "/comparar/comparar.html"
+      "destination": "/v-comparar/comparar.html"
     },
     {
       "source": "/resultados",
-      "destination": "/resultados/resultados.html"
+      "destination": "/v-resultados/resultados.html"
     }
   ]
 }
