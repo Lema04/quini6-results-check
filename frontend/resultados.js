@@ -3,7 +3,7 @@ window.addEventListener("load", async () => {
     const loader = document.getElementById("loading");
 
     try {
-        const response = await fetch("https://quini6-results-check.onrender.com/sorteos");
+        const response = await fetch("/api/sorteos");
         const data = await response.json();
         
         loader.classList.add("hidden");

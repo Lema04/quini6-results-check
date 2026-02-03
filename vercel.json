@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/", "destination": "/frontend/index.html" },
+    { "source": "/comparar", "destination": "/frontend/comparar.html" },
+    { "source": "/resultados", "destination": "/frontend/resultados.html" },
+    { "source": "/(.*)", "destination": "/frontend/$1" }
+  ]
+}

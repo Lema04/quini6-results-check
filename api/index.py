@@ -1,20 +1,32 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from starlette.responses import JSONResponse
+from pydantic import BaseModel
 import requests
 import bs4
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
+
+class JugadaRequest(BaseModel):
+    jugada: list[str]
 
 def scrape_web():
     resultados = []
     url = "https://www.loteriasantafe.gov.ar/index.php/resultados/quini-6?view=resultados"
-    session = requests.Session()
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,webp,*/*;q=0.8",
-        "Accept-Language": "es-AR,es;q=0.9,en-US;q=0.8,en;q=0.7",
-        "Referer": "https://www.google.com.ar/",
-        "Connection": "keep-alive"
+        "Referer": "https://www.google.com.ar/"
     }
     try:
-        session.get("https://www.loteriasantafe.gov.ar/", headers=headers, timeout=10)
-        response = session.get(url, headers=headers, timeout=20)
+        response = requests.get(url, headers=headers, timeout=20)
         response.raise_for_status()
 
     except requests.RequestException as e:
@@ -47,3 +59,12 @@ def comparar_jugada(jugada):
             "numeros_sorteados": resultado["numeros"],
         })
     return quini
+
+@app.get("/api/sorteos")
+def get_sorteos():
+    return JSONResponse(content=scrape_web(), status_code=200)
+
+@app.post("/api/comparar")
+def comparar_jugada_endpoint(jugada: JugadaRequest):
+    resultados = comparar_jugada(jugada.jugada)
+    return JSONResponse(content=resultados, status_code=200)
