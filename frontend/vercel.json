@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
-    { "source": "/comparar", "destination": "/v-comparar/comparar.html" },
-    { "source": "/resultados", "destination": "/v-resultados/resultados.html" }
+    { "source": "/comparar", "destination": "/comparar.html" },
+    { "source": "/resultados", "destination": "/resultados.html" }
   ]
 }
