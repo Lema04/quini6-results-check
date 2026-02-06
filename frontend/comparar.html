@@ -14,6 +14,13 @@
         </div>
 
         <div class="card">
+            <div id="selector-favoritos" class="hidden" style="margin-bottom: 20px;">
+                <label style="font-size: 0.85rem; color: #64748b; display: block; margin-bottom: 5px;">Cargar jugada guardada:</label>
+                <select id="jugadas-select" style="width: 100%; padding: 12px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold; color: #4f46e5;">
+                    <option value="">-- Seleccionar --</option>
+                </select>
+            </div>
+
             <form id="compararForm">
                 <div class="inputs-grid">
                     <input type="number" id="nro1" class="nro-input" min="0" max="45" required placeholder="00">
@@ -25,6 +32,11 @@
                 </div>
                 <button type="submit" id="btn-submit">Comparar Jugada</button>
             </form>
+
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button type="button" id="btn-limpiar" style="flex: 1; padding: 12px; border: none; border-radius: 12px; background: #e2e8f0; color: #475569; font-weight: bold; cursor: pointer;">🧹 Limpiar</button>
+                <button type="button" id="btn-guardar" style="flex: 1; padding: 12px; border: none; border-radius: 12px; background: #10b981; color: white; font-weight: bold; cursor: pointer;">💾 Guardar</button>
+            </div>
         </div>
 
         <div id="loading" class="loader hidden">
