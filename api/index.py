@@ -20,7 +20,7 @@ class JugadaRequest(BaseModel):
 
 def scrape_web():
     resultados = []
-    url = "https://www.lanacion.com.ar/loterias/quini-6/"
+    url = "https://www.loteriasantafe.gov.ar/index.php/resultados/quini-6?view=resultados"
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         "Referer": "https://www.google.com.ar/"
@@ -34,10 +34,10 @@ def scrape_web():
         return []
     
     soup = bs4.BeautifulSoup(response.text, 'html.parser')
-    sorteos = soup.find_all("article", class_="lottery-card")
+    sorteos = soup.find_all("div", class_="contenedorquini1")
     for sorteo in sorteos:
-        titulo = sorteo.find("h2").getText()
-        numeros = sorteo.find_all("div", class_="--twoxs --font-bold ball")
+        titulo = sorteo.find("h3").getText()
+        numeros = sorteo.find_all("b")
         numeros_text = [num.getText() for num in numeros]
         resultados.append({
             "titulo":titulo,
