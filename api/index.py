@@ -20,7 +20,7 @@ class JugadaRequest(BaseModel):
 
 def scrape_web():
     resultados = []
-    url = "https://www.loteriasantafe.gov.ar/index.php/resultados/quini-6?view=resultados"
+    url = "https://apps.loteriasantafe.gov.ar:8443/Extractos/paginas/mostrarQuini6.xhtml?display=0"
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         "Referer": "https://www.google.com.ar/"
