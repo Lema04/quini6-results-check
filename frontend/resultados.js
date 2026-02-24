@@ -5,12 +5,9 @@ window.addEventListener("load", async () => {
     try {
         const response = await fetch("/api/sorteos");
         const data = await response.json();
-        console.log(data);
         
         loader.classList.add("hidden");
-        
-        console.log(data.fecha);
-        console.log(data.resultados);
+
         const fecha = data.fecha || "Fecha no disponible";
         const resultados = data.resultados || [];
 
