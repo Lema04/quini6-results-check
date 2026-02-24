@@ -8,7 +8,13 @@ window.addEventListener("load", async () => {
         
         loader.classList.add("hidden");
         
-        data.forEach(sorteo => {
+        fecha = data.length > 0 ? data.fecha : "Fecha no disponible";
+        resultados = data.length > 0 ? data.resultados : [];
+
+        const textoFecha = document.getElementsByTagName("h2")[0];
+        textoFecha.textContent = `Resultados del ${fecha}`;
+
+        resultados.forEach(sorteo => {
             const card = document.createElement("div");
             card.className = "sorteo-card";
             card.innerHTML = `

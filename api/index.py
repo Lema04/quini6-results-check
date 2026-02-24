@@ -20,7 +20,7 @@ class JugadaRequest(BaseModel):
 
 def scrape_web():
     resultados = []
-    url = "https://apps.loteriasantafe.gov.ar:8443/Extractos/paginas/mostrarQuini6.xhtml?display=0"
+    url = "https://www.lanacion.com.ar/loterias/quini-6/"
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         "Referer": "https://www.google.com.ar/"
@@ -31,23 +31,29 @@ def scrape_web():
 
     except requests.RequestException as e:
         print(f"Error fetching the webpage: {e}")
-        return []
+        return {}
     
     soup = bs4.BeautifulSoup(response.text, 'html.parser')
-    sorteos = soup.find_all("div", class_="contenedorquini1")
+    fecha = soup.find("span", class_="subtitle --fivexs").getText()
+    sorteos = soup.find_all("article", class_="lottery-card")
     for sorteo in sorteos:
-        titulo = sorteo.find("h3").getText()
-        numeros = sorteo.find_all("b")
+        titulo = sorteo.find("h2").getText()
+        numeros = sorteo.find_all("div", class_="--twoxs --font-bold ball")
         numeros_text = [num.getText() for num in numeros]
         resultados.append({
             "titulo":titulo,
             "numeros": numeros_text
         })
-    return resultados
+    data = {
+        "fecha": fecha.strip().split(" ")[-1],
+        "resultados": resultados
+    }
+    return data
 
 def comparar_jugada(jugada):
     quini = []
-    resultados = scrape_web()
+    data = scrape_web()
+    resultados = data.get("resultados", [])
     
     for resultado in resultados:
         aciertos = set(jugada).intersection(set(resultado['numeros']))
