@@ -9,8 +9,8 @@ window.addEventListener("load", async () => {
         
         loader.classList.add("hidden");
         
-        fecha = data.length > 0 ? data.fecha : "Fecha no disponible";
-        resultados = data.length > 0 ? data.resultados : [];
+        const fecha = data.length > 0 ? data.fecha : "Fecha no disponible";
+        const resultados = data.length > 0 ? data.resultados : [];
 
         const textoFecha = document.getElementsByTagName("h2")[0];
         textoFecha.textContent = `Resultados del ${fecha}`;
