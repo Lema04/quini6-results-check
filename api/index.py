@@ -31,9 +31,10 @@ def scrape_web():
 
     except requests.RequestException as e:
         print(f"Error fetching the webpage: {e}")
-        return []
+        return {}
     
     soup = bs4.BeautifulSoup(response.text, 'html.parser')
+    fecha = soup.find("span", class_="subtitle --fivexs").getText()
     sorteos = soup.find_all("article", class_="lottery-card")
     for sorteo in sorteos:
         titulo = sorteo.find("h2").getText()
@@ -43,11 +44,16 @@ def scrape_web():
             "titulo":titulo,
             "numeros": numeros_text
         })
-    return resultados
+    data = {
+        "fecha": fecha.strip().split(" ")[-1],
+        "resultados": resultados
+    }
+    return data
 
 def comparar_jugada(jugada):
     quini = []
-    resultados = scrape_web()
+    data = scrape_web()
+    resultados = data.get("resultados", [])
     
     for resultado in resultados:
         aciertos = set(jugada).intersection(set(resultado['numeros']))

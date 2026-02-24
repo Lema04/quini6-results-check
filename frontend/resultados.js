@@ -7,8 +7,14 @@ window.addEventListener("load", async () => {
         const data = await response.json();
         
         loader.classList.add("hidden");
-        
-        data.forEach(sorteo => {
+
+        const fecha = data.fecha || "Fecha no disponible";
+        const resultados = data.resultados || [];
+
+        const textoFecha = document.getElementsByTagName("h2")[0];
+        textoFecha.textContent = `Resultados del ${fecha}`;
+
+        resultados.forEach(sorteo => {
             const card = document.createElement("div");
             card.className = "sorteo-card";
             card.innerHTML = `
