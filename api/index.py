@@ -48,7 +48,8 @@ def scrape_web():
     for i in range(len(titulos)):
         titulo = titulos[i].getText().capitalize()
         numeros_sorteados = numeros[i].getText().split(" - ")
-        pozo_extra += numeros_sorteados
+        if titulo != "Siempre sale":
+            pozo_extra += numeros_sorteados
         if i == (len(titulos) - 1):
             pozo_extra = [x for x in pozo_extra]
         resultados.append({
