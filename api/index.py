@@ -4,6 +4,7 @@ from starlette.responses import JSONResponse
 from pydantic import BaseModel
 import requests
 import bs4
+import re
 
 app = FastAPI()
 
@@ -20,7 +21,8 @@ class JugadaRequest(BaseModel):
 
 def scrape_web():
     resultados = []
-    url = "https://www.lanacion.com.ar/loterias/quini-6/"
+    pozo_extra = []
+    url = "https://www.quini-6-resultados.com.ar/"
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         "Referer": "https://www.google.com.ar/"
@@ -34,18 +36,36 @@ def scrape_web():
         return {}
     
     soup = bs4.BeautifulSoup(response.text, 'html.parser')
-    fecha = soup.find("span", class_="subtitle --fivexs").getText()
-    sorteos = soup.find_all("article", class_="lottery-card")
-    for sorteo in sorteos:
-        titulo = sorteo.find("h2").getText()
-        numeros = sorteo.find_all("div", class_="--twoxs --font-bold ball")
-        numeros_text = [num.getText() for num in numeros]
+
+    parrafo_fecha = soup.find("p", class_="lead").getText()
+    regex_fecha = r"\d{2}/\d{2}/\d{4}"
+    fecha = re.search(regex_fecha, parrafo_fecha).group()
+
+    tabla = soup.find("table", class_="table text-center")
+    titulos = tabla.find_all("span", class_="sorteo")
+    numeros = tabla.find_all("td", class_="nro")
+
+    for i in range(len(titulos)):
+        titulo = titulos[i].getText().capitalize()
+        numeros_sorteados = numeros[i].getText().split(" - ")
+        pozo_extra += numeros_sorteados
+        if i == (len(titulos) - 1):
+            pozo_extra = [x for x in pozo_extra]
         resultados.append({
             "titulo":titulo,
-            "numeros": numeros_text
+            "numeros": numeros_sorteados
         })
+
+    pozo_extra = list(set(pozo_extra))
+    pozo_extra.sort(key=int)
+
+    resultados.append({
+        "titulo": "Pozo extra",
+        "numeros": pozo_extra
+    })
+    
     data = {
-        "fecha": fecha.strip().split(" ")[-1],
+        "fecha": fecha,
         "resultados": resultados
     }
     return data
