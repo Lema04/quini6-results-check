@@ -64,7 +64,8 @@ document.getElementById("compararForm").addEventListener("submit", async e => {
     container.innerHTML = "";
 
     try {
-        const res = await fetch("/api/comparar", {
+        const BACKEND_URL = "https://quini6-results-check-backend.vercel.app";
+        const res = await fetch(`${BACKEND_URL}/api/comparar`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ jugada })
