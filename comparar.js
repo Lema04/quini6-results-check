@@ -58,14 +58,16 @@ document.getElementById("compararForm").addEventListener("submit", async e => {
     const jugada = Array.from(inputs).map(i => i.value.padStart(2, '0'));
     if (new Set(jugada).size !== 6) return alert("⚠️ No puedes repetir números.");
 
+    const esHistorico = document.getElementById("check-historico").checked;
+    const endpoint = esHistorico ? "/estadisticas/historico" : "/comparar";
+
     const loader = document.getElementById("loading");
     const container = document.getElementById("resultados-container");
     loader.classList.remove("hidden");
     container.innerHTML = "";
 
     try {
-        const BACKEND_URL = "https://quini6-results-check-backend.vercel.app";
-        const res = await fetch(`${BACKEND_URL}/api/comparar`, {
+        const res = await fetch(`${CONFIG.API_URL}${endpoint}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ jugada })
@@ -73,21 +75,58 @@ document.getElementById("compararForm").addEventListener("submit", async e => {
         const data = await res.json();
         loader.classList.add("hidden");
 
-        data.forEach(sorteo => {
-            const div = document.createElement("div");
-            div.className = "sorteo-item";
-            div.innerHTML = `
-                <h3>${sorteo.titulo}</h3>
-                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">${sorteo.cantidad_aciertos} aciertos</p>
-                <div class="numeros-row">
-                    ${sorteo.numeros_sorteados.map(n => `
-                        <div class="bolilla ${sorteo.aciertos.includes(n) ? 'es-acierto' : ''}">${n}</div>
-                    `).join('')}
-                </div>`;
-            container.appendChild(div);
-        });
+        if (!esHistorico) {
+            data.forEach(sorteo => {
+                const div = document.createElement("div");
+                div.className = "sorteo-item";
+                div.innerHTML = `
+                    <h3>${sorteo.titulo}</h3>
+                    <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">${sorteo.cantidad_aciertos} aciertos</p>
+                    <div class="numeros-row">
+                        ${sorteo.numeros_sorteados.map(n => `
+                            <div class="bolilla ${sorteo.aciertos.includes(n.toString()) ? 'es-acierto' : ''}">${n}</div>
+                        `).join('')}
+                    </div>`;
+                container.appendChild(div);
+            });
+
+        } else {
+            const total = data.total_premios_historicos;
+            const detalle = data.detalle || [];
+
+            const resumen = document.createElement("div");
+            resumen.style.textAlign = "center";
+            resumen.style.margin = "10px 0 20px 0";
+            resumen.innerHTML = `<h3 style="color: ${total > 0 ? 'var(--secondary)' : '#ef4444'}; font-size: 1.3rem;">
+                ${total > 0 ? `🏆 ¡Hubieras ganado ${total} veces!` : 'Sin premios importantes (4+ aciertos) en el historial.'}
+            </h3>`;
+            container.appendChild(resumen);
+
+            detalle.forEach(sorteo => {
+                const div = document.createElement("div");
+                div.className = "sorteo-item";
+                div.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div>
+                            <h3 style="margin: 0;">${sorteo.modalidad}</h3>
+                            <span style="font-size: 0.8rem; color: #64748b;">Sorteo #${sorteo.nro_sorteo} - ${sorteo.fecha}</span>
+                        </div>
+                        <span style="background: var(--secondary); color: white; padding: 4px 10px; border-radius: 12px; font-weight: bold; font-size: 0.85rem;">
+                            ${sorteo.aciertos} aciertos
+                        </span>
+                    </div>
+                    <div class="numeros-row">
+                        ${sorteo.numeros_sorteados.map(n => {
+                            const nFormateado = n.toString().padStart(2, '0');
+                            const esAcierto = jugada.includes(nFormateado) ? 'es-acierto' : '';
+                            return `<div class="bolilla ${esAcierto}">${n}</div>`;
+                        }).join('')}
+                    </div>`;
+                container.appendChild(div);
+            });
+        }
     } catch (err) {
-        loader.innerHTML = "<p style='color:red'>Error de conexión.</p>";
+        loader.innerHTML = "<p style='color:red'>Error de conexión al servidor.</p>";
     }
 });
 

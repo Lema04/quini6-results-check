@@ -3,8 +3,7 @@ window.addEventListener("load", async () => {
     const loader = document.getElementById("loading");
 
     try {
-        const BACKEND_URL = "https://quini6-results-check-backend.vercel.app";
-        const response = await fetch(`${BACKEND_URL}/api/sorteos`);
+        const response = await fetch(`${CONFIG.API_URL}/sorteos`);
         const data = await response.json();
         
         loader.classList.add("hidden");
