@@ -84,7 +84,7 @@ document.getElementById("compararForm").addEventListener("submit", async e => {
                     <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">${sorteo.cantidad_aciertos} aciertos</p>
                     <div class="numeros-row">
                         ${sorteo.numeros_sorteados.map(n => `
-                            <div class="bolilla ${sorteo.aciertos.includes(n.toString()) ? 'es-acierto' : ''}">${n}</div>
+                            <div class="bolilla ${sorteo.aciertos.includes(n) ? 'es-acierto' : ''}">${n}</div>
                         `).join('')}
                     </div>`;
                 container.appendChild(div);
