@@ -1,3 +1,3 @@
 const CONFIG = {
-    API_URL: "https://quini6-backend.vercel.app/api"
+    API_URL: "https://quini6-results-check-backend.vercel.app/api"
 };
