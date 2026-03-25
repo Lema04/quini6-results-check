@@ -1,24 +1,34 @@
-:root { --primary: #4f46e5; --secondary: #f59e0b; --bg: #f8fafc; }
+:root { --primary: #4f46e5; --secondary: #f59e0b; --bg: #f8fafc; --text: #1e293b; }
 body { background: var(--bg); font-family: sans-serif; display: flex; justify-content: center; }
 .app-container { width: 100%; max-width: 450px; padding: 20px; }
+
 .header-nav { display: flex; align-items: center; gap: 20px; margin-bottom: 25px; }
-.btn-back { background: none; border: none; color: #4f46e5; font-weight: bold; cursor: pointer; }
+.btn-back { background: none; border: none; color: var(--primary); font-weight: bold; cursor: pointer; font-size: 1rem; }
 
 .filtros-stats { margin-bottom: 20px; }
-#select-orden { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold; }
+#select-orden { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid #e2e8f0; font-weight: bold; color: var(--primary); }
 
-.stats-grid { display: flex; flex-direction: column; gap: 10px; }
+.stats-grid { display: flex; flex-direction: column; gap: 12px; }
 .stat-item { 
-    background: white; padding: 15px; border-radius: 15px; 
-    display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    background: white; padding: 15px; border-radius: 18px; 
+    display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
 }
-
-.bar-container { flex-grow: 1; display: flex; flex-direction: column; gap: 5px; }
-.bar { height: 8px; background: var(--secondary); border-radius: 4px; transition: width 0.5s ease-in-out; }
-.bar-container span { font-size: 0.85rem; color: #64748b; font-weight: bold; }
 
 .bolilla { 
-    width: 40px; height: 40px; border-radius: 50%; display: flex; 
+    width: 45px; height: 45px; border-radius: 50%; display: flex; 
     align-items: center; justify-content: center; font-weight: bold; 
-    background: #4f46e5; color: white; flex-shrink: 0;
+    background: var(--primary); color: white; flex-shrink: 0; font-size: 1.1rem;
 }
+
+.bar-container { flex-grow: 1; display: flex; flex-direction: column; gap: 6px; }
+.bar-background { background: #e2e8f0; height: 8px; border-radius: 4px; width: 100%; overflow: hidden; }
+.bar { height: 100%; background: var(--secondary); border-radius: 4px; transition: width 0.8s ease-out; }
+.bar-container span { font-size: 0.85rem; color: #64748b; font-weight: bold; }
+
+.loader { text-align: center; margin-top: 50px; color: #64748b; }
+.spinner { 
+    width: 30px; height: 30px; border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); 
+    border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 10px; 
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.hidden { display: none !important; }

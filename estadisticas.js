@@ -11,20 +11,27 @@ async function cargarStats() {
         const data = await res.json();
         
         loader.classList.add("hidden");
+
+        const maxApariciones = Math.max(...data.map(item => item.apariciones));
+
         data.forEach(item => {
+            const porcentaje = (item.apariciones / maxApariciones) * 100;
+            
             const div = document.createElement("div");
             div.className = "stat-item";
             div.innerHTML = `
                 <div class="bolilla">${item.numero}</div>
                 <div class="bar-container">
-                    <div class="bar" style="width: ${item.apariciones}%"></div>
+                    <div class="bar-background">
+                        <div class="bar" style="width: ${porcentaje}%"></div>
+                    </div>
                     <span>${item.apariciones} veces</span>
                 </div>
             `;
             container.appendChild(div);
         });
     } catch (e) {
-        loader.innerHTML = "Error al cargar datos.";
+        loader.innerHTML = "<p style='color:red'>Error al cargar los datos estadísticos.</p>";
     }
 }
 
