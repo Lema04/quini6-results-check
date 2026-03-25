@@ -3,5 +3,6 @@ document.addEventListener("click", (e) => {
 
     if (targetId === "verResultados") window.location.href = "/resultados";
     if (targetId === "comparar") window.location.href = "/comparar";
-    if (targetId === "gestionar") window.location.href = "/gestion"; // Nueva ruta
+    if (targetId === "gestionar") window.location.href = "/gestion";
+    if (targetId === "verEstadisticas") window.location.href = "/estadisticas";
 });

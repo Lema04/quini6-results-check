@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas Quini 6</title>
+    <link rel="stylesheet" href="estadisticas.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header-nav">
+            <button onclick="window.location.href='/'" class="btn-back">← Volver</button>
+            <h2>Ranking de Números</h2>
+        </div>
+        
+        <div class="filtros-stats">
+            <select id="select-orden">
+                <option value="apariciones-desc">Más sorteados</option>
+                <option value="apariciones-asc">Menos sorteados</option>
+                <option value="numero-asc">Orden numérico</option>
+            </select>
+        </div>
+
+        <div id="loading" class="loader">
+            <div class="spinner"></div>
+            <p>Calculando frecuencias...</p>
+        </div>
+
+        <div id="stats-grid" class="stats-grid"></div>
+    </div>
+    <script src="config.js"></script>
+    <script src="estadisticas.js"></script>
+</body>
+</html>

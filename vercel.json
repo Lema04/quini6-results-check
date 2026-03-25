@@ -4,6 +4,7 @@
     { "source": "/comparar", "destination": "/comparar.html" },
     { "source": "/resultados", "destination": "/resultados.html" },
     { "source": "/gestion", "destination": "/gestion.html" },
+    { "source": "/estadisticas", "destination": "/estadisticas.html" },
     { "source": "/(.*)", "destination": "/$1" }
   ]
 }
