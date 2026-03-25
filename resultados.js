@@ -4,6 +4,7 @@ window.addEventListener("load", async () => {
 
     try {
         const response = await fetch(`${CONFIG.API_URL}/sorteos`);
+        console.log(CONFIG.API_URL);
         const data = await response.json();
         
         loader.classList.add("hidden");
