@@ -16,7 +16,7 @@ async function verificarAvisosEnMenuPrincipal() {
   if (!contenedor || !Array.isArray(jugadas) || jugadas.length === 0) return;
 
   try {
-    const res = await fetch(`${CONFIG.API_URL}/sorteos`);
+    const res = await fetch(`${CONFIG.API_URL}/comparar`);
     if (!res.ok) return;
 
     const data = await res.json();
