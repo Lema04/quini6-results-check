@@ -5,4 +5,5 @@ document.addEventListener("click", (e) => {
     if (targetId === "comparar") window.location.href = "/comparar";
     if (targetId === "gestionar") window.location.href = "/gestion";
     if (targetId === "verEstadisticas") window.location.href = "/estadisticas";
+    if (targetId === "jugadaAleatoria") window.location.href = "/aleatoria";
 });

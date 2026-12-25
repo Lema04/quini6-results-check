@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jugada Aleatoria - Quini 6</title>
+  <link rel="stylesheet" href="/main.css">
+  <link rel="stylesheet" href="/comparar.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="header-nav">
+      <button onclick="window.location.href='/'" class="btn-back">← Volver</button>
+      <h2>Jugada Aleatoria</h2>
+    </div>
+
+    <div class="card">
+      <div id="jugada-aleatoria-grid" class="numeros-row" style="justify-content: center; margin: 20px 0;"></div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <button type="button" id="btn-regenerar" class="btn-main">
+          🔄 Generar otra jugada
+        </button>
+        <button type="button" id="btn-guardar-aleatoria" class="btn-main">
+          💾 Guardar jugada
+        </button>
+      </div>
+
+      <p id="estado-guardado" style="text-align: center; margin-top: 12px; font-weight: bold;"></p>
+    </div>
+  </div>
+
+  <script src="/config.js"></script>
+  <script src="/aleatoria.js"></script>
+</body>
+</html>

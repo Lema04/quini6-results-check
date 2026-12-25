@@ -5,6 +5,7 @@
     { "source": "/resultados", "destination": "/resultados.html" },
     { "source": "/gestion", "destination": "/gestion.html" },
     { "source": "/estadisticas", "destination": "/estadisticas.html" },
+    { "source": "/aleatoria", "destination": "/aleatoria.html" },
     { "source": "/(.*)", "destination": "/$1" }
   ]
 }
