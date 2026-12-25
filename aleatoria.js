@@ -23,12 +23,12 @@ function renderizarJugada() {
 function guardarJugadaActual() {
   if (jugadaActual.length !== 6) return;
 
-  const claveStorage = "quini6_jugadas"; 
-  const guardadas = JSON.parse(localStorage.getItem(claveStorage) || "[]");
+  const claveStorage = "quini6_jugadas";
+  let jugadas = JSON.parse(localStorage.getItem(claveStorage)) || [];
 
   const jugadaStr = jugadaActual.join("-");
-  const yaExiste = guardadas.some((item) =>
-    Array.isArray(item) ? item.join("-") === jugadaStr : item.jugada?.join("-") === jugadaStr
+  const yaExiste = jugadas.some((j) =>
+    Array.isArray(j.numeros) && j.numeros.join("-") === jugadaStr
   );
 
   const estado = document.getElementById("estado-guardado");
@@ -37,14 +37,19 @@ function guardarJugadaActual() {
     return;
   }
 
-  guardadas.push({
+  const entrada = prompt("Nombre para esta jugada (ej: Aleatoria):");
+  if (entrada === null) return; // Si cancela el prompt
+
+  const nombre = entrada.trim() || `Aleatoria (${jugadaStr})`;
+
+  jugadas.push({
     id: Date.now(),
-    jugada: [...jugadaActual],
-    fechaCreacion: new Date().toISOString()
+    nombre,
+    numeros: [...jugadaActual]
   });
 
-  localStorage.setItem(claveStorage, JSON.stringify(guardadas));
-  estado.textContent = `✅ Jugada guardada: ${jugadaActual.join(" - ")}`;
+  localStorage.setItem(claveStorage, JSON.stringify(jugadas));
+  estado.textContent = `✅ Guardada como "${nombre}" (${jugadaActual.join(" - ")})`;
 }
 
 document.getElementById("btn-regenerar").addEventListener("click", renderizarJugada);
