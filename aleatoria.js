@@ -23,7 +23,7 @@ function renderizarJugada() {
 function guardarJugadaActual() {
   if (jugadaActual.length !== 6) return;
 
-  const claveStorage = "jugadasGuardadas"; // Ajusta aquí si usas otro nombre en tu app
+  const claveStorage = "quini6_jugadas"; 
   const guardadas = JSON.parse(localStorage.getItem(claveStorage) || "[]");
 
   const jugadaStr = jugadaActual.join("-");
